@@ -12,13 +12,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Repository implements IRepository {
-    private final List<PrgState> states;
+    private List<PrgState> states;
     private final String logFilePath;
-
-//    public Repository()
-//    {
-//        this.states = new ArrayList<>();
-//    }
 
     public Repository(PrgState initialState, String logFilePath)
     {
@@ -27,10 +22,10 @@ public class Repository implements IRepository {
         this.logFilePath = logFilePath;
     }
 
-    @Override
-    public PrgState getCrtPrg() {
-        return states.getFirst();
-    }
+//    @Override
+//    public PrgState getCrtPrg() {
+//        return states.getFirst();
+//    }
 
     @Override
     public void addProgram(PrgState program) {
@@ -38,9 +33,20 @@ public class Repository implements IRepository {
     }
 
     @Override
-    public void logPrgStateExec() throws MyException {
-        try (PrintWriter logFile = new PrintWriter(new BufferedWriter(new FileWriter(logFilePath, true)))) {
-            logFile.println(getCrtPrg().toLogString());
+    public List<PrgState> getPrgList() {
+        return new ArrayList<>(states);
+    }
+
+    @Override
+    public void setPrgList(List<PrgState> prgList) {
+        this.states = new ArrayList<>(prgList);
+    }
+
+    @Override
+    public void logPrgStateExec(PrgState state) throws MyException {
+        try (PrintWriter logFile = new PrintWriter
+                (new BufferedWriter(new FileWriter(logFilePath, true)))) {
+            logFile.println(state.toLogString());
         } catch (IOException e) {
             throw new RepositoryException("Could not write to log file " + logFilePath + ": "
                     + e.getMessage());
