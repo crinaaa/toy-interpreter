@@ -46,31 +46,31 @@ public class Controller {
             System.out.println(state);
     }
 
-    public PrgState oneStep(PrgState state) throws MyException
-    {
-        var stack = state.getExeStack();
-        if (stack.isEmpty())
-            throw new MyException("program state is empty");
-        IStmt crtStmt = stack.pop();
-        return crtStmt.execute(state);
-    }
+//    public PrgState oneStep(PrgState state) throws MyException
+//    {
+//        var stack = state.getExeStack();
+//        if (stack.isEmpty())
+//            throw new MyException("program state is empty");
+//        IStmt crtStmt = stack.pop();
+//        return crtStmt.execute(state);
+//    }
 
     public void allStep() throws MyException
     {
-        PrgState prg = repo.getCrtPrg();
-        repo.logPrgStateExec();
+        PrgState prg = repo.getPrgList().get(0);
+        repo.logPrgStateExec(prg);
         //display(prg);
         while (!prg.getExeStack().isEmpty())
         {
-            oneStep(prg);
-            repo.logPrgStateExec();
+            prg.oneStep();
+            repo.logPrgStateExec(prg);
 
             //added for this assignment
             prg.getHeap().setContent(safeGarbageCollector(
                     getAddrFromSymTable(prg.getSymTable().toMap().values()),
                     prg.getHeap().getContent()
             ));
-            repo.logPrgStateExec();
+            repo.logPrgStateExec(prg);
             display(prg);
         }
     }

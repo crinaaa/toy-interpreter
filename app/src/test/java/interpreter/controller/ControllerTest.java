@@ -40,7 +40,7 @@ class ControllerTest {
         String logPath = tempDir.resolve("empty_stack_log.txt").toString();
         Controller controller = new Controller(new Repository(state, logPath), false);
 
-        assertThrows(MyException.class, () -> controller.oneStep(state));
+        assertThrows(MyException.class, state::oneStep);
     }
 
     @Test
@@ -88,7 +88,7 @@ class ControllerTest {
         PrgState state = PrgState.of(new NopStmt());
         IRepository repo = new Repository(state, logFile.toString());
 
-        repo.logPrgStateExec();
+        repo.logPrgStateExec(state);
 
         String content = Files.readString(logFile);
         assertTrue(content.contains("ExeStack:"));
