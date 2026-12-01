@@ -48,4 +48,20 @@ class PrgStateTest {
         assertTrue(result.isEmpty());
         assertFalse(state.isNotCompleted());
     }
+
+    @Test
+    void testIsNotCompletedWithNonEmptyStack() {
+        PrgState state = PrgState.of(createEmptyStatement());
+
+        assertTrue(state.isNotCompleted());
+    }
+
+    @Test
+    void testIsNotCompletedWithEmptyStack() throws ADTException {
+        PrgState state = PrgState.of(createEmptyStatement());
+
+        state.getExeStack().pop();
+
+        assertFalse(state.isNotCompleted());
+    }
 }
