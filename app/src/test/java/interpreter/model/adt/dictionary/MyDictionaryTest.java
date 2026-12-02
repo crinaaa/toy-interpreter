@@ -4,6 +4,7 @@ import interpreter.exceptions.ADTException;
 import org.junit.jupiter.api.Test;
 
 import java.util.Map;
+import java.util.concurrent.Executors;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -83,5 +84,26 @@ class MyDictionaryTest {
         dict.put("a", 1);
 
         assertEquals("{a=1}", dict.toString());
+    }
+
+
+    @Test
+    void concurrentInsertionsDoNotLoseEntries()
+            throws InterruptedException {
+
+        MyDictionary<Integer, Integer> dictionary =
+                new MyDictionary<>();
+
+        int numberOfElements = 10_000;
+
+        try (var executor = Executors.newFixedThreadPool(8)) {
+
+            for (int i = 0; i < numberOfElements; i++) {
+                final int value = i;
+                executor.submit(() -> dictionary.put(value, value));
+            }
+        }
+
+        assertEquals(numberOfElements, dictionary.getContent().size());
     }
 }
