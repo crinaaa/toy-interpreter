@@ -5,8 +5,11 @@ import interpreter.model.value.IValue;
 import interpreter.model.value.IntValue;
 import org.junit.jupiter.api.Test;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -114,5 +117,37 @@ class MyHeapTest {
 
         assertEquals(3, newAddress);
         assertEquals(new IntValue(30), heap.get(newAddress));
+    }
+
+    @Test
+    void concurrentAllocationsGetDistinctAddresses() throws InterruptedException, ExecutionException {
+
+        IHeap heap = new MyHeap();
+
+        int numberOfAllocations = 10_000;
+
+        try (var executor = Executors.newFixedThreadPool(8)) {
+
+            List<Callable<Integer>> tasks = new ArrayList<>();
+
+            for (int i = 0; i < numberOfAllocations; i++) {
+                final int value = i;
+
+                tasks.add(() -> heap.allocate(new IntValue(value)));
+            }
+
+            List<Future<Integer>> futures = executor.invokeAll(tasks);
+
+            Set<Integer> addresses = new HashSet<>();
+
+            for (Future<Integer> future : futures) {
+                addresses.add(future.get());
+            }
+
+            assertEquals(numberOfAllocations, addresses.size());
+            assertEquals(numberOfAllocations, heap.getContent().size());
+        } catch (ExecutionException e) {
+            throw new RuntimeException(e);
+        }
     }
 }
