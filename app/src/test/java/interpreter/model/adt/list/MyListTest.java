@@ -5,6 +5,7 @@ import interpreter.exceptions.MyException;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.concurrent.Executors;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -73,5 +74,24 @@ class MyListTest {
         list.add("three");
 
         assertEquals("[one, two, three]", list.toString());
+    }
+
+    @Test
+    void concurrentAdditionsDoNotLoseElements()
+            throws InterruptedException {
+
+        MyList<Integer> list = new MyList<>();
+
+        int numberOfElements = 10_000;
+
+        try (var executor = Executors.newFixedThreadPool(8)) {
+
+            for (int i = 0; i < numberOfElements; i++) {
+                final int value = i;
+                executor.submit(() -> list.add(value));
+            }
+        }
+
+        assertEquals(numberOfElements, list.size());
     }
 }
