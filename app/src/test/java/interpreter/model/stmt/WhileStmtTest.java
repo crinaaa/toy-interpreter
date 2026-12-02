@@ -55,7 +55,7 @@ class WhileStmtTest {
     Path tempDir;
 
     @Test
-    void whileExecutesSeveralIterations() throws MyException, MyException {
+    void whileExecutesSeveralIterations() throws MyException, MyException, InterruptedException {
         IStmt program = new CompStmt(
                 new VarDeclStmt("v", new IntType()),
                 new CompStmt(

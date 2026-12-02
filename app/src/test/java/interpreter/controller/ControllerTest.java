@@ -22,7 +22,7 @@ class ControllerTest {
     @TempDir
     Path tempDir;
 
-    private PrgState run(IStmt program) throws MyException {
+    private PrgState run(IStmt program) throws MyException, InterruptedException {
         PrgState state = PrgState.of(program);
         String logPath = tempDir.resolve("test_log.txt").toString();
         IRepository repo = new Repository(state, logPath);
@@ -44,7 +44,7 @@ class ControllerTest {
     }
 
     @Test
-    void testExample1ExecutionPrintsTwo() throws MyException {
+    void testExample1ExecutionPrintsTwo() throws MyException, InterruptedException {
         PrgState state = run(Examples.getExample1());
 
         assertTrue(state.getExeStack().isEmpty());
@@ -53,7 +53,7 @@ class ControllerTest {
     }
 
     @Test
-    void testExample2ExecutionPrintsEighteen() throws MyException {
+    void testExample2ExecutionPrintsEighteen() throws MyException, InterruptedException {
         PrgState state = run(Examples.getExample2());
 
         assertTrue(state.getExeStack().isEmpty());
@@ -62,7 +62,7 @@ class ControllerTest {
     }
 
     @Test
-    void testExample3ExecutionPrintsTwo() throws MyException {
+    void testExample3ExecutionPrintsTwo() throws MyException, InterruptedException {
         PrgState state = run(Examples.getExample3());
 
         assertTrue(state.getExeStack().isEmpty());
@@ -116,7 +116,7 @@ class ControllerTest {
     }
 
     @Test
-    void testExample5ExecutionPrintsFive() throws MyException {
+    void testExample5ExecutionPrintsFive() throws MyException, InterruptedException {
         PrgState state = run(Examples.EX5);
 
         assertTrue(state.getExeStack().isEmpty());
