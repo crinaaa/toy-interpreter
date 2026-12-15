@@ -96,13 +96,13 @@ public class Controller {
 
         List<Callable<Optional<PrgState>>> callList = prgList.stream()
                 .map(p -> (Callable<Optional<PrgState>>) p::oneStep)
-                .toList();
+                .toList(); //create a callable for every thread so we can execute it and return a result
 
         List<PrgState> newPrgList = new ArrayList<>();
         for (Future<Optional<PrgState>> future : executor.invokeAll(callList))
         {
             try {
-                future.get().ifPresent(newPrgList::add);
+                future.get().ifPresent(newPrgList::add);  //retrieve the result of the task
             } catch (ExecutionException e) {
                 if (e.getCause() instanceof MyException me)
                     throw me;
@@ -112,7 +112,7 @@ public class Controller {
         prgList.addAll(newPrgList);
 
         for (PrgState prg: prgList) {
-            repo.logPrgStateExec(prg);
+            repo.logPrgStateExec(prg);  //save the results of the executions and display them
             display(prg);
         }
 
@@ -126,7 +126,7 @@ public class Controller {
             List<PrgState> prgList = removeCompletedPrg(repo.getPrgList());
             while (!prgList.isEmpty())
             {
-                collectGarbage(prgList);
+                collectGarbage(prgList); //find reachable addresses
                 oneStepForAllPrg(prgList);
                 prgList = removeCompletedPrg(repo.getPrgList());
             }
