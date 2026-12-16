@@ -164,4 +164,16 @@ public class Examples {
                             )
                     )
             );
+
+    // int v; v = true
+    public static final IStmt BAD1 = new CompStmt(
+            new VarDeclStmt("v", new IntType()),
+            new AssignStmt("v", new ValueExp(new BoolValue(true))));
+
+    // int v; fork(int w); print(w)
+    public static final IStmt BAD2 = new CompStmt(
+            new VarDeclStmt("v", new IntType()),
+            new CompStmt(
+                    new ForkStmt(new VarDeclStmt("w", new IntType())),
+                    new PrintStmt(new VarExp("w"))));
 }
