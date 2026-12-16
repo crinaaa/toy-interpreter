@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class ForkStmtTest {
 
     private IStmt createEmptyStatement() {
-        return state -> Optional.empty();
+        return new NopStmt();
     }
 
     @Test

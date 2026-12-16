@@ -2,7 +2,9 @@ package interpreter.model.stmt;
 
 import interpreter.exceptions.MyException;
 import interpreter.model.PrgState;
+import interpreter.model.adt.dictionary.IDictionary;
 import interpreter.model.exp.IExp;
+import interpreter.model.type.IType;
 
 import java.util.Optional;
 
@@ -13,6 +15,12 @@ public record PrintStmt(IExp exp)  implements IStmt{
         var val = exp.eval(state.getSymTable(), state.getHeap());
         out.add(val);
         return Optional.empty();
+    }
+
+    @Override
+    public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv) throws MyException {
+        exp.typecheck(typeEnv);
+        return typeEnv;
     }
 
     @Override

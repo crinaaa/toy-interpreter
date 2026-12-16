@@ -2,7 +2,10 @@ package interpreter.model;
 
 import interpreter.exceptions.ADTException;
 import interpreter.exceptions.StatementException;
+import interpreter.model.adt.dictionary.IDictionary;
 import interpreter.model.stmt.IStmt;
+import interpreter.model.stmt.NopStmt;
+import interpreter.model.type.IType;
 import org.junit.jupiter.api.Test;
 
 import java.util.Optional;
@@ -12,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class PrgStateTest {
     private IStmt createEmptyStatement() {
-        return state -> Optional.empty();
+        return new NopStmt();
     }
 
     @Test
@@ -36,9 +39,17 @@ class PrgStateTest {
     void testOneStepExecutesStatement() throws Exception
     {
         AtomicBoolean executed = new AtomicBoolean(false);
-        IStmt statement = programState -> {
-            executed.set(true);
-            return Optional.empty();
+        IStmt statement = new IStmt() {
+            @Override
+            public Optional<PrgState> execute(PrgState programState) {
+                executed.set(true);
+                return Optional.empty();
+            }
+
+            @Override
+            public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv) {
+                return typeEnv;
+            }
         };
 
         PrgState state = PrgState.of(statement);
