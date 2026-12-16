@@ -35,16 +35,3 @@ public class Main {
         menu.show();
     }
 }
-
-//send.setOnAction(e -> {
-//        sent.setText("Sent: " + message.getText());
-//        message.clear();
-//        });
-
-//add.setOnAction(e -> {
-//String text = newTask.getText().strip();
-//            if (!text.isEmpty() && !tasks.contains(text)) {
-//        tasks.add(text);
-//                newTask.clear();
-//            }
-//                    });
